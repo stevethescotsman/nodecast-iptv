@@ -198,8 +198,8 @@ app.use((err, req, res, next) => {
     res.status(500).json({ error: 'Internal server error' });
 });
 
-app.listen(PORT, async () => {
-    console.log(`NodeCast TV server running on http://localhost:${PORT}`);
+app.listen(PORT, '0.0.0.0', async () => {
+    console.log(`NodeCast TV server running on http://0.0.0.0:${PORT}`);
 
     // Load plugins
     await loadPlugins().catch(err => {
